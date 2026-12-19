@@ -1,43 +1,68 @@
-import type { Lang } from '../types/portfolio';
+import type { Lang, SkillLevel } from '../types/portfolio';
 
 export const PROFILE_LINKS = {
+  displayName: 'Eduardo Guimarães',
+  fullName: 'Douglas Eduardo Guimarães Pereira',
   email: 'deixeseurecado@gmail.com',
   phoneDisplay: '+55 41 98879-6712',
   whatsappNumber: '5541988796712',
-  github: 'https://github.com/edutronicos',
   linkedin: 'https://www.linkedin.com/in/edutronicos/',
-  cvPdf: '/assets/aistudio/Curriculo__EduardoGuimaraes_fb131062.pdf',
-  location: 'Curitiba, PR — Brasil',
+  github: 'https://github.com/edutronicos',
+  cvPdf: '/Curriculo-Eduardo-Guimaraes.pdf',
+  profilePhoto: '/assets/profile-photo.jpg',
+  location: {
+    pt: 'Curitiba, PR',
+    en: 'Curitiba, PR — Brazil',
+  },
 } as const;
+
+export const SKILL_LEVEL_LABELS: Record<Lang, Record<SkillLevel, string>> = {
+  pt: {
+    core: 'Principal',
+    practical: 'Experiência prática',
+    complementary: 'Complementar',
+  },
+  en: {
+    core: 'Core',
+    practical: 'Hands-on',
+    complementary: 'Complementary',
+  },
+};
 
 export const UI_COPY: Record<
   Lang,
   {
+    pageTitle: string;
+    metaDescription: string;
     nav: {
       projects: string;
-      cloud: string;
       skills: string;
       experience: string;
       contact: string;
-      downloadCv: string;
+      resume: string;
       openMenu: string;
       closeMenu: string;
     };
     controls: {
-      themeLight: string;
-      themeDark: string;
-      themeLabel: string;
+      themeToDark: string;
+      themeToLight: string;
       languageLabel: string;
     };
     hero: {
-      kicker: string;
-      headline: string;
-      lead: string;
+      roleTitle: string;
+      stackLine: string;
+      summary: string;
       ctaProjects: string;
-      ctaCv: string;
-      previewCaption: string;
-      expandScreen: string;
-      metrics: { value: string; label: string; context: string }[];
+      ctaResume: string;
+      ctaLinkedin: string;
+      photoHint: string;
+      metrics: { value: string; label: string }[];
+    };
+    about: {
+      eyebrow: string;
+      title: string;
+      paragraphs: string[];
+      pillars: { label: string; text: string }[];
     };
     projects: {
       eyebrow: string;
@@ -45,44 +70,38 @@ export const UI_COPY: Record<
       subtitle: string;
       filters: {
         all: string;
-        corporate: string;
-        ai: string;
-        'mobile-aws': string;
-        saas: string;
+        'production-web': string;
+        integrations: string;
       };
       viewScreenshots: string;
       viewArchitecture: string;
       problemLabel: string;
       solutionLabel: string;
-      impactLabel: string;
-      reposLabel: string;
+      resultLabel: string;
       stackLabel: string;
       inspectDiagramHint: string;
       openFullscreen: string;
-      screenCount: string;
       diagramLayerLabel: string;
-    };
-    cloud: {
-      eyebrow: string;
-      title: string;
-      subtitle: string;
-      finopsTitle: string;
-      topologyTitle: string;
-      servicesTitle: string;
     };
     skills: {
       eyebrow: string;
       title: string;
       subtitle: string;
-      differentiatorsTitle: string;
+      legendLabel: string;
+      infraFootnote: string;
     };
     experience: {
       eyebrow: string;
       title: string;
       subtitle: string;
-      outcomesLabel: string;
-      educationTitle: string;
-      certificationsTitle: string;
+      resultsLabel: string;
+      responsibilitiesLabel: string;
+    };
+    education: {
+      eyebrow: string;
+      title: string;
+      degreeLabel: string;
+      coursesLabel: string;
     };
     contact: {
       eyebrow: string;
@@ -93,6 +112,7 @@ export const UI_COPY: Record<
       copiedEmail: string;
       whatsappDirect: string;
       downloadCv: string;
+      githubNote: string;
       formTitle: string;
       formSubtitle: string;
       nameLabel: string;
@@ -121,306 +141,318 @@ export const UI_COPY: Record<
       keyboardHint: string;
     };
     footer: {
-      rights: string;
-      builtFor: string;
+      positioning: string;
       backToTop: string;
+      resumeLabel: string;
     };
   }
 > = {
   pt: {
+    pageTitle: 'Eduardo Guimarães — Desenvolvedor Full Stack PHP',
+    metaDescription:
+      'Desenvolvedor Full Stack PHP em Curitiba, PR. Backend, APIs REST, MySQL, AWS e Vue.js/Ionic. 7 sistemas e 7 apps Android em produção, 7 empresas, 11.295 usuários e 92.232 documentos.',
     nav: {
       projects: 'Projetos',
-      cloud: 'Cloud',
       skills: 'Competências',
       experience: 'Experiência',
       contact: 'Contato',
-      downloadCv: 'Baixar CV',
-      openMenu: 'Abrir menu de navegação',
-      closeMenu: 'Fechar menu de navegação',
+      resume: 'Currículo',
+      openMenu: 'Abrir menu',
+      closeMenu: 'Fechar menu',
     },
     controls: {
-      themeLight: 'Claro',
-      themeDark: 'Escuro',
-      themeLabel: 'Alternar tema',
-      languageLabel: 'Idioma',
+      themeToDark: 'Ativar modo escuro',
+      themeToLight: 'Ativar modo claro',
+      languageLabel: 'Alternar idioma',
     },
     hero: {
-      kicker: 'Desenvolvedor Full Stack · Tech Lead · Cloud & Infraestrutura · Curitiba, PR',
-      headline: 'Sistemas corporativos ponta a ponta, do servidor local à nuvem.',
-      lead: 'Mais de 13 anos em tecnologia atuando entre desenvolvimento Full Stack (PHP, Laravel, Adianti, Vue.js), aplicativos móveis, arquitetura de bancos de dados e infraestrutura multi-cloud em AWS e Oracle Cloud.',
-      ctaProjects: 'Explorar Projetos',
-      ctaCv: 'Currículo em PDF',
-      previewCaption: 'Telas reais em produção',
-      expandScreen: 'Ampliar tela',
+      roleTitle: 'Desenvolvedor Full Stack PHP',
+      stackLine: 'Backend • APIs REST • MySQL • AWS • Vue.js/Ionic',
+      summary:
+        'Desenvolvo e sustento sistemas corporativos em produção do levantamento de requisitos à implantação — com 13 anos de trajetória em TI e atuação como desenvolvedor Full Stack desde julho de 2024.',
+      ctaProjects: 'Ver projetos',
+      ctaResume: 'Baixar currículo',
+      ctaLinkedin: 'LinkedIn',
+      photoHint: 'Foto profissional',
       metrics: [
+        { value: '7', label: 'sistemas em produção' },
+        { value: '7', label: 'apps Android' },
+        { value: '7', label: 'empresas atendidas' },
+        { value: '11.295', label: 'usuários cadastrados' },
+        { value: '92.232', label: 'documentos carregados' },
+      ],
+    },
+    about: {
+      eyebrow: 'Sobre',
+      title: 'Software corporativo alinhado à rotina de quem usa',
+      paragraphs: [
+        'Sou Eduardo Guimarães, desenvolvedor Full Stack PHP em Curitiba, PR. Minha trajetória soma 13 anos em tecnologia e TI — passando por suporte, infraestrutura e implantação de sistemas ERP até atuar como desenvolvedor Full Stack desde julho de 2024.',
+        'Hoje desenvolvo e evoluo 7 sistemas web e 7 aplicativos Android em produção na PH Recursos Humanos. O principal deles é a plataforma de envio de documentos trabalhistas (holerites, rescisões, contratos e avisos de férias), construída em PHP/MySQL com Adianti, aplicação em Amazon EC2, banco em RDS, documentos no S3 e acesso via apps Vue.js/Ionic — atendendo 7 empresas, 11.295 usuários cadastrados e 92.232 documentos carregados.',
+        'Meu diferencial é acompanhar todo o ciclo do software: conversar diretamente com usuários e áreas de negócio, levantar requisitos, modelar o banco, desenvolver backend e frontend, implantar e sustentar em produção.',
+      ],
+      pillars: [
         {
-          value: '13+',
-          label: 'Anos de experiência em TI',
-          context: 'Infraestrutura, ERP e desenvolvimento Full Stack',
+          label: 'Análise de negócio',
+          text: 'Levantamento de requisitos, regras de negócio e documentação de fluxos e APIs.',
         },
         {
-          value: '7',
-          label: 'Sistemas web em produção',
-          context: 'Arquitetura, APIs REST e sustentação contínua',
+          label: 'Desenvolvimento em produção',
+          text: 'PHP (Adianti), MySQL, APIs REST, SQL Server, Vue.js e aplicativos Android em Ionic.',
         },
         {
-          value: '7',
-          label: 'Aplicativos publicados',
-          context: 'Android (Google Play) e compilação iOS (Xcode)',
-        },
-        {
-          value: 'AWS + OCI',
-          label: 'Operação Multi-Cloud & FinOps',
-          context: 'EC2, RDS, S3, IAM, VPS ARM e containers Docker',
+          label: 'Implantação e nuvem',
+          text: 'Homologação, treinamento de usuários e operação na AWS (EC2, RDS, S3, IAM e Secrets Manager).',
         },
       ],
     },
     projects: {
-      eyebrow: 'Cases em Produção',
-      title: 'Projetos que substituem processos manuais por software auditável',
+      eyebrow: 'Projetos em Produção',
+      title: 'Sistemas desenvolvidos para resolver gargalos reais de operação',
       subtitle:
-        'Inspecione capturas reais dos sistemas internos em operação e navegue pelos diagramas técnicos dos ecossistemas de IA, Mobile e Ponto Eletrônico.',
+        'Cada projeto segue a estrutura problema, solução e resultado, combinando telas reais em produção (com dados pessoais protegidos) e fluxos técnicos.',
       filters: {
-        all: 'Todos os cases',
-        corporate: 'Sistemas Corporativos',
-        ai: 'IA & Web',
-        'mobile-aws': 'Mobile & AWS',
-        saas: 'Arquitetura SaaS',
+        all: 'Todos',
+        'production-web': 'Sistemas em produção',
+        integrations: 'APIs e legados',
       },
-      viewScreenshots: 'Telas Reais',
-      viewArchitecture: 'Fluxo Técnico',
-      problemLabel: 'Problema operacional',
-      solutionLabel: 'Solução arquitetada',
-      impactLabel: 'Resultados práticos',
-      reposLabel: 'Repositórios',
-      stackLabel: 'Stack principal',
-      inspectDiagramHint: 'Clique em qualquer etapa para inspecionar a arquitetura',
-      openFullscreen: 'Ampliar em tela cheia',
-      screenCount: 'telas reais',
-      diagramLayerLabel: 'Camada selecionada',
-    },
-    cloud: {
-      eyebrow: 'Cloud, DevOps & FinOps',
-      title: 'Infraestrutura desenhada para disponibilidade e redução real de custos',
-      subtitle:
-        'Experiência prática administrando produção na AWS, consolidando cargas em Oracle Cloud ARM e padronizando deploys com Docker Compose e CI/CD.',
-      finopsTitle: 'Impacto em custos e governança',
-      topologyTitle: 'Fluxo de operação e rede',
-      servicesTitle: 'Serviços e práticas em produção',
+      viewScreenshots: 'Tela real',
+      viewArchitecture: 'Arquitetura',
+      problemLabel: 'Problema',
+      solutionLabel: 'Solução',
+      resultLabel: 'Resultado',
+      stackLabel: 'Tecnologias',
+      inspectDiagramHint: 'Selecione uma etapa para ver os detalhes técnicos',
+      openFullscreen: 'Ampliar tela',
+      diagramLayerLabel: 'Etapa selecionada',
     },
     skills: {
-      eyebrow: 'Competências Técnicas',
-      title: 'Domínio multidisciplinar de código, dados e infraestrutura',
+      eyebrow: 'Competências',
+      title: 'Stack técnica e domínio funcional',
       subtitle:
-        'Combinação prática de desenvolvimento backend e frontend, apps híbridos, modelagem relacional, sistemas legados e gestão de ambientes em nuvem.',
-      differentiatorsTitle: 'Diferenciais de Engenharia & Liderança',
+        'Organização clara por área de atuação, separando a stack principal de produção dos conhecimentos práticos e complementares.',
+      legendLabel: 'Níveis',
+      infraFootnote:
+        'Experiência anterior (2012–2023) em suporte técnico, redes e infraestrutura corporativa, hoje aplicada como base para diagnóstico e implantação de sistemas.',
     },
     experience: {
-      eyebrow: 'Trajetória Profissional',
-      title: 'Evolução contínua do suporte em campo à liderança técnica',
+      eyebrow: 'Experiência',
+      title: 'Trajetória profissional',
       subtitle:
-        'Histórico consolidado conectando suporte de infraestrutura, implantação de ERPs fiscais e arquitetura de sistemas corporativos.',
-      outcomesLabel: 'Principais entregas e melhorias',
-      educationTitle: 'Formação Acadêmica',
-      certificationsTitle: 'Certificações e Cursos Relevantes',
+        'Evolução da base de infraestrutura e implantação de ERP para o desenvolvimento Full Stack PHP de sistemas em produção.',
+      resultsLabel: 'Principais resultados',
+      responsibilitiesLabel: 'Atuação e responsabilidades',
+    },
+    education: {
+      eyebrow: 'Formação e Cursos',
+      title: 'Base acadêmica e aperfeiçoamento',
+      degreeLabel: 'Graduação',
+      coursesLabel: 'Cursos relevantes',
     },
     contact: {
       eyebrow: 'Contato',
-      title: 'Vamos conversar sobre o próximo desafio técnico',
+      title: 'Canais diretos',
       subtitle:
-        'Disponível para oportunidades como Desenvolvedor Full Stack, Tech Lead, Arquitetura de Sistemas ou projetos sob medida em Web, Mobile e Cloud.',
-      directChannels: 'Canais diretos',
+        'Entre em contato por e-mail, WhatsApp, LinkedIn ou pelo formulário abaixo para conversarmos sobre desenvolvimento Full Stack PHP, backend, análise ou implantação de sistemas.',
+      directChannels: 'Informações de contato',
       copyEmail: 'Copiar e-mail',
-      copiedEmail: 'E-mail copiado',
-      whatsappDirect: 'Iniciar conversa no WhatsApp',
-      downloadCv: 'Visualizar / Baixar Currículo PDF',
-      formTitle: 'Envie uma mensagem estruturada',
+      copiedEmail: 'Copiado',
+      whatsappDirect: 'Abrir WhatsApp',
+      downloadCv: 'Baixar currículo em PDF',
+      githubNote: 'Perfil GitHub (em atualização)',
+      formTitle: 'Enviar mensagem',
       formSubtitle:
-        'Preencha os campos abaixo e escolha disparar diretamente pelo seu e-mail ou pelo WhatsApp já preenchido.',
-      nameLabel: 'Seu nome',
-      namePlaceholder: 'Ex.: Mariana Silva',
-      emailLabel: 'Seu e-mail',
-      emailPlaceholder: 'nome@empresa.com',
+        'Preencha os campos e escolha abrir a mensagem pronta no seu e-mail ou no WhatsApp.',
+      nameLabel: 'Nome',
+      namePlaceholder: 'Seu nome',
+      emailLabel: 'E-mail',
+      emailPlaceholder: 'voce@empresa.com',
       topicLabel: 'Assunto',
       topics: [
-        'Oportunidade CLT / PJ (Full Stack ou Tech Lead)',
-        'Consultoria em Arquitetura ou Cloud (AWS / OCI)',
-        'Desenvolvimento de Sistema ou Aplicativo',
-        'Outro assunto',
+        'Desenvolvedor Full Stack PHP',
+        'Desenvolvedor Backend',
+        'Analista de Sistemas',
+        'Implantação de Sistemas',
+        'Outro',
       ],
       messageLabel: 'Mensagem',
-      messagePlaceholder:
-        'Conte brevemente sobre a vaga, projeto ou desafio técnico...',
-      sendEmail: 'Enviar por E-mail',
-      sendWhatsapp: 'Enviar pelo WhatsApp',
-      validationName: 'Informe seu nome para identificação.',
-      validationEmail: 'Informe um endereço de e-mail válido.',
-      validationMessage: 'Escreva uma breve mensagem (mínimo de 10 caracteres).',
+      messagePlaceholder: 'Escreva brevemente como posso ajudar...',
+      sendEmail: 'Enviar por e-mail',
+      sendWhatsapp: 'Enviar no WhatsApp',
+      validationName: 'Informe seu nome.',
+      validationEmail: 'Informe um e-mail válido.',
+      validationMessage: 'Escreva uma mensagem com pelo menos 10 caracteres.',
       readyBannerTitle: 'Mensagem pronta para envio',
       readyBannerText:
-        'Se o aplicativo externo não abriu automaticamente, copie o texto formatado abaixo ou utilize o link direto.',
-      copyFormatted: 'Copiar mensagem',
-      copiedFormatted: 'Mensagem copiada',
-      resetForm: 'Limpar formulário',
+        'Caso o aplicativo não abra automaticamente, use o link direto ou copie o texto abaixo.',
+      copyFormatted: 'Copiar texto',
+      copiedFormatted: 'Texto copiado',
+      resetForm: 'Limpar campos',
     },
     lightbox: {
       close: 'Fechar visualização',
       previous: 'Tela anterior',
       next: 'Próxima tela',
-      keyboardHint: 'Use as setas do teclado para navegar · ESC para fechar',
+      keyboardHint: 'Setas para navegar • ESC para fechar',
     },
     footer: {
-      rights: 'Douglas Eduardo Guimarães Pereira',
-      builtFor: 'Curitiba, PR · Desenvolvedor Full Stack & Referência Técnica em TI',
-      backToTop: 'Voltar ao topo',
+      positioning:
+        'Desenvolvedor Full Stack PHP | Backend • APIs REST • MySQL • AWS | Análise e implantação de sistemas',
+      backToTop: 'Topo',
+      resumeLabel: 'Currículo PDF',
     },
   },
   en: {
+    pageTitle: 'Eduardo Guimarães — Full Stack PHP Developer',
+    metaDescription:
+      'Full Stack PHP Developer based in Curitiba, Brazil. Backend, REST APIs, MySQL, AWS, and Vue.js/Ionic. 7 web systems and 7 Android apps in production, 7 companies, 11,295 users, and 92,232 documents.',
     nav: {
       projects: 'Projects',
-      cloud: 'Cloud',
       skills: 'Skills',
       experience: 'Experience',
       contact: 'Contact',
-      downloadCv: 'Download CV',
-      openMenu: 'Open navigation menu',
-      closeMenu: 'Close navigation menu',
+      resume: 'Resume',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     controls: {
-      themeLight: 'Light',
-      themeDark: 'Dark',
-      themeLabel: 'Toggle theme',
-      languageLabel: 'Language',
+      themeToDark: 'Switch to dark mode',
+      themeToLight: 'Switch to light mode',
+      languageLabel: 'Switch language',
     },
     hero: {
-      kicker: 'Full Stack Developer · Tech Lead · Cloud & Infrastructure · Curitiba, Brazil',
-      headline: 'End-to-end enterprise software, from local servers to the cloud.',
-      lead: 'Over 13 years in technology bridging Full Stack engineering (PHP, Laravel, Adianti, Vue.js), hybrid mobile apps, relational databases, and multi-cloud infrastructure across AWS and Oracle Cloud.',
-      ctaProjects: 'Explore Projects',
-      ctaCv: 'Resume PDF',
-      previewCaption: 'Live production screenshots',
-      expandScreen: 'Inspect fullscreen',
+      roleTitle: 'Full Stack PHP Developer',
+      stackLine: 'Backend • REST APIs • MySQL • AWS • Vue.js/Ionic',
+      summary:
+        'I build and maintain enterprise systems in production from requirements gathering to rollout — backed by 13 years in IT and working as a Full Stack developer since July 2024.',
+      ctaProjects: 'View projects',
+      ctaResume: 'Download resume',
+      ctaLinkedin: 'LinkedIn',
+      photoHint: 'Professional photo',
       metrics: [
+        { value: '7', label: 'systems in production' },
+        { value: '7', label: 'Android apps' },
+        { value: '7', label: 'companies served' },
+        { value: '11,295', label: 'registered users' },
+        { value: '92,232', label: 'documents uploaded' },
+      ],
+    },
+    about: {
+      eyebrow: 'About',
+      title: 'Enterprise software aligned with daily operations',
+      paragraphs: [
+        'I am Eduardo Guimarães, a Full Stack PHP developer based in Curitiba, Brazil. Over 13 years in technology and IT, I moved from technical support, infrastructure, and ERP system implementations into Full Stack development in July 2024.',
+        'Today I build and maintain 7 web systems and 7 Android apps in production at PH Recursos Humanos. The core platform delivers labor documents (payslips, terminations, contracts, and vacation notices) using PHP/MySQL with Adianti, Amazon EC2, RDS, S3, and Vue.js/Ionic Android apps — serving 7 companies, 11,295 registered users, and 92,232 uploaded documents.',
+        'My strength is covering the full delivery cycle: gathering requirements directly with business users, modeling relational databases, writing backend and frontend code, deploying, and sustaining production systems.',
+      ],
+      pillars: [
         {
-          value: '13+',
-          label: 'Years in IT & Engineering',
-          context: 'Infrastructure, ERP deployments, and Full Stack systems',
+          label: 'Business analysis',
+          text: 'Requirements gathering, business rules, and clear API and workflow documentation.',
         },
         {
-          value: '7',
-          label: 'Production web systems',
-          context: 'Architecture, REST APIs, and ongoing maintenance',
+          label: 'Production engineering',
+          text: 'PHP (Adianti), MySQL, REST APIs, SQL Server, Vue.js, and production Ionic Android apps.',
         },
         {
-          value: '7',
-          label: 'Shipped mobile apps',
-          context: 'Android (Google Play) and iOS builds (Xcode)',
-        },
-        {
-          value: 'AWS + OCI',
-          label: 'Multi-Cloud & FinOps',
-          context: 'EC2, RDS, S3, IAM, ARM VPS, and Docker stacks',
+          label: 'Deployment & AWS',
+          text: 'Staging validation, user onboarding, and AWS operations (EC2, RDS, S3, IAM, Secrets Manager).',
         },
       ],
     },
     projects: {
-      eyebrow: 'Production Case Studies',
-      title: 'Systems built to replace manual workflows with auditable software',
+      eyebrow: 'Production Projects',
+      title: 'Systems built to solve concrete operational bottlenecks',
       subtitle:
-        'Inspect real production screenshots of internal platforms alongside interactive architectural diagrams for AI onboarding, mobile apps, and multi-tenant SaaS.',
+        'Each case follows a Problem → Solution → Result format, pairing real production screens (with personal data redacted) and technical architecture flows.',
       filters: {
-        all: 'All cases',
-        corporate: 'Enterprise Systems',
-        ai: 'AI & Web',
-        'mobile-aws': 'Mobile & AWS',
-        saas: 'SaaS Architecture',
+        all: 'All',
+        'production-web': 'Production systems',
+        integrations: 'APIs & legacy',
       },
-      viewScreenshots: 'Live Screens',
-      viewArchitecture: 'Technical Flow',
-      problemLabel: 'Operational challenge',
-      solutionLabel: 'Architected solution',
-      impactLabel: 'Measured outcomes',
-      reposLabel: 'Repositories',
-      stackLabel: 'Core stack',
+      viewScreenshots: 'Live screen',
+      viewArchitecture: 'Architecture',
+      problemLabel: 'Problem',
+      solutionLabel: 'Solution',
+      resultLabel: 'Result',
+      stackLabel: 'Technologies',
       inspectDiagramHint: 'Select any stage to inspect technical details',
       openFullscreen: 'View fullscreen',
-      screenCount: 'real screens',
-      diagramLayerLabel: 'Selected layer',
-    },
-    cloud: {
-      eyebrow: 'Cloud, DevOps & FinOps',
-      title: 'Infrastructure engineered for reliability and practical cost control',
-      subtitle:
-        'Hands-on production administration on AWS, workload consolidation on Oracle Cloud ARM instances, and reproducible deployments with Docker Compose and CI/CD.',
-      finopsTitle: 'Cost & governance impact',
-      topologyTitle: 'Runtime & network flow',
-      servicesTitle: 'Production services & practices',
+      diagramLayerLabel: 'Selected stage',
     },
     skills: {
-      eyebrow: 'Technical Competencies',
-      title: 'Cross-disciplinary fluency across code, data, and infrastructure',
+      eyebrow: 'Skills',
+      title: 'Technical stack and functional domain',
       subtitle:
-        'Practical depth spanning backend APIs, modern frontend frameworks, hybrid mobile apps, relational modeling, legacy integrations, and cloud environments.',
-      differentiatorsTitle: 'Engineering & Leadership Strengths',
+        'Grouped by discipline using consistent levels to distinguish primary production technologies from hands-on and complementary skills.',
+      legendLabel: 'Levels',
+      infraFootnote:
+        'Prior IT support and infrastructure background (2012–2023) provides practical context for system troubleshooting and deployments.',
     },
     experience: {
-      eyebrow: 'Career Timeline',
-      title: 'Steady progression from field infrastructure to technical leadership',
+      eyebrow: 'Experience',
+      title: 'Career history',
       subtitle:
-        'Track record spanning corporate IT infrastructure, ERP & fiscal deployments, and end-to-end software architecture.',
-      outcomesLabel: 'Key deliverables & improvements',
-      educationTitle: 'Academic Background',
-      certificationsTitle: 'Relevant Certifications & Training',
+        'Progression from IT infrastructure and ERP implementation to Full Stack PHP development for production systems.',
+      resultsLabel: 'Key results',
+      responsibilitiesLabel: 'Scope & responsibilities',
+    },
+    education: {
+      eyebrow: 'Education & Courses',
+      title: 'Academic background and training',
+      degreeLabel: 'Degree',
+      coursesLabel: 'Relevant courses',
     },
     contact: {
       eyebrow: 'Contact',
-      title: 'Let us discuss your next engineering challenge',
+      title: 'Direct channels',
       subtitle:
-        'Open to Full Stack Engineer, Tech Lead, and Systems Architect roles as well as tailored Web, Mobile, and Cloud consulting.',
-      directChannels: 'Direct channels',
+        'Reach out by email, WhatsApp, LinkedIn, or the form below to discuss Full Stack PHP development, backend engineering, systems analysis, or system implementations.',
+      directChannels: 'Contact details',
       copyEmail: 'Copy email',
-      copiedEmail: 'Email copied',
-      whatsappDirect: 'Chat directly on WhatsApp',
-      downloadCv: 'View / Download Resume PDF',
-      formTitle: 'Send a structured message',
+      copiedEmail: 'Copied',
+      whatsappDirect: 'Open WhatsApp',
+      downloadCv: 'Download resume PDF',
+      githubNote: 'GitHub profile (being updated)',
+      formTitle: 'Send a message',
       formSubtitle:
-        'Fill in the details below and choose to dispatch via your email client or pre-filled WhatsApp message.',
-      nameLabel: 'Your name',
-      namePlaceholder: 'e.g. Sarah Johnson',
-      emailLabel: 'Your email',
-      emailPlaceholder: 'name@company.com',
-      topicLabel: 'Topic',
+        'Complete the fields below and choose to open your message ready to send via email or WhatsApp.',
+      nameLabel: 'Name',
+      namePlaceholder: 'Your name',
+      emailLabel: 'Email',
+      emailPlaceholder: 'you@company.com',
+      topicLabel: 'Subject',
       topics: [
-        'Full-time / Contract Role (Full Stack or Tech Lead)',
-        'Architecture or Cloud Consulting (AWS / OCI)',
-        'Custom Web or Mobile System',
-        'Other inquiry',
+        'Full Stack PHP Developer',
+        'Backend Developer',
+        'Systems Analyst',
+        'Systems Implementation',
+        'Other',
       ],
       messageLabel: 'Message',
-      messagePlaceholder:
-        'Briefly describe the role, project scope, or technical challenge...',
-      sendEmail: 'Send via Email',
+      messagePlaceholder: 'Briefly describe how I can help...',
+      sendEmail: 'Send via email',
       sendWhatsapp: 'Send via WhatsApp',
       validationName: 'Please enter your name.',
       validationEmail: 'Please enter a valid email address.',
-      validationMessage: 'Please enter a short message (at least 10 characters).',
+      validationMessage: 'Please enter a message of at least 10 characters.',
       readyBannerTitle: 'Message ready to send',
       readyBannerText:
-        'If your external app did not open automatically, copy the formatted message below or use the direct links.',
+        'If your app did not open automatically, use the direct link or copy the formatted message below.',
       copyFormatted: 'Copy message',
-      copiedFormatted: 'Message copied',
-      resetForm: 'Clear form',
+      copiedFormatted: 'Copied',
+      resetForm: 'Clear fields',
     },
     lightbox: {
       close: 'Close viewer',
       previous: 'Previous screen',
       next: 'Next screen',
-      keyboardHint: 'Use arrow keys to navigate · ESC to close',
+      keyboardHint: 'Arrow keys to navigate • ESC to close',
     },
     footer: {
-      rights: 'Douglas Eduardo Guimarães Pereira',
-      builtFor: 'Curitiba, Brazil · Full Stack Developer & Technical Reference in IT',
-      backToTop: 'Back to top',
+      positioning:
+        'Full Stack PHP Developer | Backend • REST APIs • MySQL • AWS | Systems analysis & implementation',
+      backToTop: 'Top',
+      resumeLabel: 'Resume PDF',
     },
   },
 };

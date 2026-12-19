@@ -6,12 +6,7 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ProjectCategory =
-  | 'all'
-  | 'corporate'
-  | 'ai'
-  | 'mobile-aws'
-  | 'saas';
+export type ProjectCategory = 'all' | 'production-web' | 'integrations';
 
 export interface ProjectScreenshot {
   id: string;
@@ -31,69 +26,54 @@ export interface DiagramNode {
   technologies: string[];
 }
 
+export interface ProjectMetric {
+  value: LocalizedText;
+  label: LocalizedText;
+}
+
 export interface ProjectCase {
   id: string;
   index: string;
   category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: LocalizedText;
-  year: string;
-  role: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
+  metrics?: ProjectMetric[];
   problem: LocalizedText;
   solution: LocalizedText;
-  impact: LocalizedText[];
-  repositories: string[];
+  result: LocalizedText;
   stack: string[];
+  note?: LocalizedText;
   mediaType: 'screenshots' | 'hybrid' | 'diagram';
   screenshots?: ProjectScreenshot[];
   diagramTitle?: LocalizedText;
   diagramSubtitle?: LocalizedText;
   diagramNodes?: DiagramNode[];
-  featured?: boolean;
 }
 
-export interface CloudServiceSpec {
-  name: string;
-  role: LocalizedText;
-  detail: LocalizedText;
-}
-
-export interface CloudPillar {
-  id: 'aws' | 'oci' | 'docker';
-  name: string;
-  regionOrSpec: string;
-  tagline: LocalizedText;
-  overview: LocalizedText;
-  finopsHighlight: LocalizedText;
-  services: CloudServiceSpec[];
-  topologyNodes: {
-    label: string;
-    sublabel: LocalizedText;
-  }[];
-}
+export type SkillLevel = 'core' | 'practical' | 'complementary';
 
 export interface SkillItem {
-  name: string;
-  level?: LocalizedText;
+  name: LocalizedText;
+  level: SkillLevel;
 }
 
 export interface SkillGroup {
   id: string;
   title: LocalizedText;
-  subtitle: LocalizedText;
   items: SkillItem[];
 }
 
 export interface ExperienceItem {
   id: string;
   company: string;
-  location: string;
+  location?: string;
   role: LocalizedText;
   period: LocalizedText;
-  summary: LocalizedText;
-  highlights: LocalizedText[];
-  outcomes?: LocalizedText[];
+  compact?: boolean;
+  summary?: LocalizedText;
+  results?: LocalizedText[];
+  responsibilities?: LocalizedText[];
 }
 
 export interface LightboxSession {

@@ -23,23 +23,21 @@ export function ArchitectureDiagram({
   if (!activeNode) return null;
 
   return (
-    <div className="flex flex-col h-full bg-[#F3F5F8]/70 dark:bg-[#0E141F] border-t lg:border-t-0 lg:border-l border-[#E2E7EE] dark:border-[#232D3F]">
-      {/* Diagram Header */}
-      <div className="px-6 py-5 border-b border-[#E2E7EE] dark:border-[#232D3F] bg-white/70 dark:bg-[#121824]/80">
-        <p className="font-mono text-[11px] font-medium text-[#2563EB] dark:text-[#60A5FA]">
+    <div className="flex flex-col h-full bg-[#F7F9FA] dark:bg-[#0D1623] border-t lg:border-t-0 lg:border-l border-[#DCE5EA] dark:border-[#22344A]">
+      <div className="px-5 py-4 border-b border-[#DCE5EA] dark:border-[#22344A] bg-white/80 dark:bg-[#111C2B]/90">
+        <p className="font-mono text-[11px] font-medium text-[#0E7C86] dark:text-[#2CC2CE]">
           {t.projects.inspectDiagramHint}
         </p>
-        <h4 className="mt-1 font-display text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+        <h4 className="mt-1 font-display text-base font-bold text-[#0B1D33] dark:text-[#F1F5F9]">
           {title}
         </h4>
-        <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
+        <p className="mt-0.5 text-xs text-[#526A80] dark:text-[#8FA3B8]">
           {subtitle}
         </p>
       </div>
 
-      {/* Interactive Stage Flow */}
-      <div className="p-6 flex-1 flex flex-col justify-between gap-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {nodes.map((node, index) => {
             const isSelected = node.id === activeNode.id;
             return (
@@ -48,37 +46,37 @@ export function ArchitectureDiagram({
                 type="button"
                 onClick={() => setSelectedId(node.id)}
                 aria-pressed={isSelected}
-                className={`group text-left p-4 rounded-xl border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                className={`text-left p-3.5 rounded-xl border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7C86] ${
                   isSelected
-                    ? 'bg-white dark:bg-[#161F30] border-[#2563EB] dark:border-[#3B82F6] shadow-sm'
-                    : 'bg-white/60 dark:bg-[#121824]/70 border-[#E2E7EE] dark:border-[#232D3F] hover:border-[#94A3B8] dark:hover:border-[#475569]'
+                    ? 'bg-white dark:bg-[#162436] border-[#0E7C86] dark:border-[#2CC2CE] shadow-xs'
+                    : 'bg-white/70 dark:bg-[#111C2B]/70 border-[#DCE5EA] dark:border-[#22344A] hover:border-[#8FA3B8] dark:hover:border-[#4B647D]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`font-mono text-xs font-semibold tabular-nums ${
+                    className={`font-mono text-[11px] font-semibold tabular-nums ${
                       isSelected
-                        ? 'text-[#2563EB] dark:text-[#60A5FA]'
-                        : 'text-[#64748B] dark:text-[#94A3B8]'
+                        ? 'text-[#0E7C86] dark:text-[#2CC2CE]'
+                        : 'text-[#526A80] dark:text-[#8FA3B8]'
                     }`}
                   >
-                    {node.step} · {node.layer[lang]}
+                    {node.step} • {node.layer[lang]}
                   </span>
                   {index < nodes.length - 1 && (
                     <ArrowRight
-                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                      className={`w-3.5 h-3.5 shrink-0 ${
                         isSelected
-                          ? 'text-[#2563EB] dark:text-[#60A5FA] translate-x-0.5'
-                          : 'text-[#94A3B8] dark:text-[#475569]'
+                          ? 'text-[#0E7C86] dark:text-[#2CC2CE]'
+                          : 'text-[#8FA3B8] dark:text-[#4B647D]'
                       }`}
                     />
                   )}
                 </div>
 
-                <p className="mt-2 font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                <p className="mt-1.5 font-display text-sm font-bold text-[#0B1D33] dark:text-[#F1F5F9]">
                   {node.title[lang]}
                 </p>
-                <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                <p className="mt-0.5 text-xs text-[#526A80] dark:text-[#8FA3B8]">
                   {node.subtitle[lang]}
                 </p>
               </button>
@@ -86,26 +84,25 @@ export function ArchitectureDiagram({
           })}
         </div>
 
-        {/* Selected Node Technical Spec Inspector */}
-        <div className="pt-5 border-t border-[#E2E7EE] dark:border-[#232D3F] space-y-3">
+        <div className="pt-4 border-t border-[#DCE5EA] dark:border-[#22344A] space-y-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+            <p className="text-xs font-medium text-[#526A80] dark:text-[#8FA3B8]">
               {t.projects.diagramLayerLabel}:{' '}
-              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+              <span className="font-semibold text-[#0B1D33] dark:text-[#F1F5F9]">
                 {activeNode.step}. {activeNode.title[lang]}
               </span>
             </p>
-            <span className="font-mono text-[11px] text-[#2563EB] dark:text-[#60A5FA]">
+            <span className="font-mono text-[11px] text-[#0E7C86] dark:text-[#2CC2CE]">
               {activeNode.layer[lang]}
             </span>
           </div>
 
-          <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+          <p className="text-sm leading-relaxed text-[#334E68] dark:text-[#C5D3E2]">
             {activeNode.detail[lang]}
           </p>
 
-          <p className="font-mono text-xs text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
-            {activeNode.technologies.join('  ·  ')}
+          <p className="font-mono text-xs text-[#526A80] dark:text-[#8FA3B8]">
+            {activeNode.technologies.join(' • ')}
           </p>
         </div>
       </div>

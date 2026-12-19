@@ -9,33 +9,33 @@
 
 @layer base {
   :root {
-    --surface-canvas: #FAFAFB;
+    --surface-canvas: #F7F9FA;
     --surface-elevated: #FFFFFF;
-    --surface-subtle: #F3F5F8;
-    --border-hairline: #E2E7EE;
-    --ink-primary: #0F172A;
-    --ink-secondary: #475569;
-    --ink-muted: #64748B;
-    --accent-primary: #2563EB;
-    --accent-hover: #1D4ED8;
+    --surface-subtle: #EEF3F6;
+    --border-hairline: #DCE5EA;
+    --ink-primary: #0B1D33;
+    --ink-secondary: #334E68;
+    --ink-muted: #526A80;
+    --accent-primary: #0E7C86;
+    --accent-hover: #0A626B;
   }
 
   .dark {
-    --surface-canvas: #0B0F17;
-    --surface-elevated: #121824;
-    --surface-subtle: #182030;
-    --border-hairline: #232D3F;
-    --ink-primary: #F8FAFC;
-    --ink-secondary: #CBD5E1;
-    --ink-muted: #94A3B8;
-    --accent-primary: #3B82F6;
-    --accent-hover: #60A5FA;
+    --surface-canvas: #0B131E;
+    --surface-elevated: #111C2B;
+    --surface-subtle: #162436;
+    --border-hairline: #22344A;
+    --ink-primary: #F1F5F9;
+    --ink-secondary: #C5D3E2;
+    --ink-muted: #8FA3B8;
+    --accent-primary: #2CC2CE;
+    --accent-hover: #4BD3DE;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   h1, h2, h3, h4 {

@@ -66,23 +66,22 @@ export function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${session.projectTitle} — ${activeScreen.module[lang]}`}
-      className="fixed inset-0 z-50 flex flex-col bg-[#0B0F17]/95 backdrop-blur-sm text-[#F8FAFC]"
+      className="fixed inset-0 z-50 flex flex-col bg-[#0B131E]/95 backdrop-blur-sm text-[#F1F5F9]"
       onClick={onClose}
     >
-      {/* Top Bar */}
       <div
-        className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-white/10"
+        className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4 border-b border-white/10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="min-w-0">
-          <p className="text-xs text-[#94A3B8] truncate">{session.projectTitle}</p>
+          <p className="text-xs text-[#8FA3B8] truncate">{session.projectTitle}</p>
           <p className="text-sm sm:text-base font-semibold text-white truncate">
             {activeScreen.module[lang]}
           </p>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
-          <span className="font-mono text-xs text-[#94A3B8] tabular-nums">
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="font-mono text-xs text-[#8FA3B8] tabular-nums">
             {session.activeIndex + 1} / {session.screenshots.length}
           </span>
           <button
@@ -96,7 +95,6 @@ export function LightboxModal({
         </div>
       </div>
 
-      {/* Main Image Stage */}
       <div
         className="relative flex-1 min-h-0 flex items-center justify-center p-4 sm:p-8"
         onClick={(e) => e.stopPropagation()}
@@ -106,18 +104,18 @@ export function LightboxModal({
             type="button"
             onClick={goPrev}
             aria-label={t.lightbox.previous}
-            className="absolute left-3 sm:left-6 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0B0F17]/80 hover:bg-[#2563EB] border border-white/15 text-white transition-colors"
+            className="absolute left-3 sm:left-6 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0B131E]/85 hover:bg-[#0E7C86] border border-white/15 text-white transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
         )}
 
-        <div className="max-w-6xl max-h-full w-full h-full flex items-center justify-center">
+        <div className="max-w-5xl max-h-full w-full h-full flex items-center justify-center">
           <ResilientImage
             src={activeScreen.src}
             alt={activeScreen.alt[lang]}
             fallbackTitle={activeScreen.module[lang]}
-            className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl bg-[#121824]"
+            className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl bg-[#111C2B]"
           />
         </div>
 
@@ -126,23 +124,22 @@ export function LightboxModal({
             type="button"
             onClick={goNext}
             aria-label={t.lightbox.next}
-            className="absolute right-3 sm:right-6 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0B0F17]/80 hover:bg-[#2563EB] border border-white/15 text-white transition-colors"
+            className="absolute right-3 sm:right-6 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#0B131E]/85 hover:bg-[#0E7C86] border border-white/15 text-white transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         )}
       </div>
 
-      {/* Caption & Thumbnail Selector */}
       <div
-        className="px-5 sm:px-8 py-4 border-t border-white/10 bg-[#0B0F17]/90 space-y-3"
+        className="px-4 sm:px-8 py-4 border-t border-white/10 bg-[#0B131E]/90 space-y-3"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-sm text-[#CBD5E1] leading-relaxed">
+          <p className="text-sm text-[#C5D3E2] leading-relaxed">
             {activeScreen.caption[lang]}
           </p>
-          <p className="text-xs text-[#64748B] shrink-0 hidden md:block">
+          <p className="text-xs text-[#8FA3B8] shrink-0 hidden md:block">
             {t.lightbox.keyboardHint}
           </p>
         </div>
@@ -156,8 +153,8 @@ export function LightboxModal({
                 onClick={() => onSelectIndex(idx)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                   idx === session.activeIndex
-                    ? 'bg-[#2563EB] text-white'
-                    : 'bg-white/10 text-[#CBD5E1] hover:bg-white/20'
+                    ? 'bg-[#0E7C86] text-white'
+                    : 'bg-white/10 text-[#C5D3E2] hover:bg-white/20'
                 }`}
               >
                 <span className="font-mono opacity-75 mr-1.5 tabular-nums">

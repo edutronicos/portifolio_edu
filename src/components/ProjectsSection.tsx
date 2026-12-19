@@ -16,13 +16,7 @@ interface ProjectsSectionProps {
   onOpenLightbox: (session: LightboxSession) => void;
 }
 
-const CATEGORIES: ProjectCategory[] = [
-  'all',
-  'corporate',
-  'ai',
-  'mobile-aws',
-  'saas',
-];
+const CATEGORIES: ProjectCategory[] = ['all', 'production-web', 'integrations'];
 
 function ProjectShowcaseCard({
   project,
@@ -57,107 +51,104 @@ function ProjectShowcaseCard({
   };
 
   return (
-    <article className="bg-white dark:bg-[#121824] border border-[#E2E7EE] dark:border-[#232D3F] rounded-2xl overflow-hidden">
+    <article className="bg-white dark:bg-[#111C2B] border border-[#DCE5EA] dark:border-[#22344A] rounded-2xl overflow-hidden shadow-xs">
       <div className="grid lg:grid-cols-12 items-stretch">
-        {/* Left: Case Study Technical Narrative */}
-        <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-7">
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
-              <span className="font-mono font-semibold text-[#2563EB] dark:text-[#60A5FA] tabular-nums">
+        {/* Case Narrative: Problem -> Solution -> Result */}
+        <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-6 min-w-0">
+          <div className="space-y-4">
+            <p className="text-xs text-[#526A80] dark:text-[#8FA3B8]">
+              <span className="font-mono font-semibold text-[#0E7C86] dark:text-[#2CC2CE] tabular-nums mr-2">
                 {project.index}
               </span>
-              <span aria-hidden="true">/</span>
-              <span>{project.categoryLabel[lang]}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums">{project.year}</span>
-            </div>
+              {project.categoryLabel[lang]}
+            </p>
 
-            <div className="space-y-2.5">
-              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+            <div className="space-y-2">
+              <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0B1D33] dark:text-[#F1F5F9]">
                 {project.title[lang]}
               </h3>
-              <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-                {project.role[lang]}
-              </p>
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[#334E68] dark:text-[#C5D3E2]">
                 {project.summary[lang]}
               </p>
             </div>
 
-            {/* Problem & Solution Split */}
-            <div className="grid sm:grid-cols-2 gap-5 pt-5 border-t border-[#E2E7EE] dark:border-[#232D3F]">
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+            {/* Verified Production Metrics (for Flagship Labor Documents Platform) */}
+            {project.metrics && project.metrics.length > 0 && (
+              <dl className="grid grid-cols-3 gap-3 py-3.5 border-y border-[#DCE5EA] dark:border-[#22344A]">
+                {project.metrics.map((item) => (
+                  <div key={item.label.pt} className="min-w-0">
+                    <dd className="font-mono text-lg sm:text-xl font-bold text-[#0E7C86] dark:text-[#2CC2CE] tabular-nums">
+                      {item.value[lang]}
+                    </dd>
+                    <dt className="text-[11px] sm:text-xs text-[#526A80] dark:text-[#8FA3B8] leading-snug mt-0.5">
+                      {item.label[lang]}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {/* Problem -> Solution -> Result */}
+            <div className="space-y-3.5 pt-2">
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-[#0B1D33] dark:text-[#F1F5F9]">
                   {t.projects.problemLabel}
                 </p>
-                <p className="text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-sm leading-relaxed text-[#334E68] dark:text-[#C5D3E2]">
                   {project.problem[lang]}
                 </p>
               </div>
-              <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-[#0B1D33] dark:text-[#F1F5F9]">
                   {t.projects.solutionLabel}
                 </p>
-                <p className="text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                <p className="text-sm leading-relaxed text-[#334E68] dark:text-[#C5D3E2]">
                   {project.solution[lang]}
+                </p>
+              </div>
+
+              <div className="space-y-1">
+                <p className="text-xs font-bold text-[#0E7C86] dark:text-[#2CC2CE]">
+                  {t.projects.resultLabel}
+                </p>
+                <p className="text-sm leading-relaxed text-[#0B1D33] dark:text-[#F1F5F9]">
+                  {project.result[lang]}
                 </p>
               </div>
             </div>
 
-            {/* Outcomes */}
-            <div className="space-y-2 pt-4 border-t border-[#E2E7EE] dark:border-[#232D3F]">
-              <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                {t.projects.impactLabel}
+            {project.note && (
+              <p className="text-xs leading-relaxed text-[#526A80] dark:text-[#8FA3B8] pt-2 border-t border-[#DCE5EA]/80 dark:border-[#22344A]/80">
+                {project.note[lang]}
               </p>
-              <ul className="space-y-1.5">
-                {project.impact.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1] flex items-start gap-2.5"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-[#2563EB] dark:text-[#60A5FA] select-none mt-0.5"
-                    >
-                      —
-                    </span>
-                    <span>{item[lang]}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            )}
           </div>
 
-          {/* Unboxed Stack & Repositories Footer */}
-          <div className="pt-5 border-t border-[#E2E7EE] dark:border-[#232D3F] space-y-2">
-            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC] mr-2">
+          {/* Unboxed Technologies Line */}
+          <div className="pt-4 border-t border-[#DCE5EA] dark:border-[#22344A]">
+            <p className="text-xs text-[#526A80] dark:text-[#8FA3B8] leading-relaxed">
+              <span className="font-semibold text-[#0B1D33] dark:text-[#F1F5F9] mr-2">
                 {t.projects.stackLabel}:
               </span>
-              {project.stack.join(' · ')}
-            </p>
-            <p className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-              <span className="font-sans font-semibold text-[#0F172A] dark:text-[#F8FAFC] mr-2">
-                {t.projects.reposLabel}:
-              </span>
-              {project.repositories.join(' / ')}
+              {project.stack.join(' • ')}
             </p>
           </div>
         </div>
 
-        {/* Right: Real Screenshot Gallery OR Interactive Architecture Diagram */}
-        <div className="lg:col-span-6 flex flex-col">
+        {/* Visual Evidence: Real Screens or Interactive Architecture Diagram */}
+        <div className="lg:col-span-6 flex flex-col min-w-0">
           {project.mediaType === 'hybrid' && (
-            <div className="flex items-center justify-between gap-3 px-5 py-3 border-t lg:border-t-0 lg:border-l border-b border-[#E2E7EE] dark:border-[#232D3F] bg-[#F3F5F8]/80 dark:bg-[#182030]/80">
-              <div className="inline-flex items-center p-0.5 rounded-lg bg-white dark:bg-[#0B0F17] border border-[#E2E7EE] dark:border-[#232D3F]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-t lg:border-t-0 lg:border-l border-b border-[#DCE5EA] dark:border-[#22344A] bg-[#EEF3F6]/70 dark:bg-[#162436]/70">
+              <div className="inline-flex items-center p-0.5 rounded-lg bg-white dark:bg-[#0B131E] border border-[#DCE5EA] dark:border-[#22344A]">
                 <button
                   type="button"
                   onClick={() => setHybridMode('screenshots')}
                   aria-pressed={hybridMode === 'screenshots'}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                     hybridMode === 'screenshots'
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                      ? 'bg-[#0E7C86] text-white'
+                      : 'text-[#334E68] dark:text-[#C5D3E2] hover:text-[#0B1D33] dark:hover:text-white'
                   }`}
                 >
                   {t.projects.viewScreenshots}
@@ -168,8 +159,8 @@ function ProjectShowcaseCard({
                   aria-pressed={hybridMode === 'diagram'}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
                     hybridMode === 'diagram'
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                      ? 'bg-[#0E7C86] text-white'
+                      : 'text-[#334E68] dark:text-[#C5D3E2] hover:text-[#0B1D33] dark:hover:text-white'
                   }`}
                 >
                   {t.projects.viewArchitecture}
@@ -180,7 +171,7 @@ function ProjectShowcaseCard({
                 <button
                   type="button"
                   onClick={handleOpenFullscreen}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E7C86] dark:text-[#2CC2CE] hover:underline whitespace-nowrap"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>{t.projects.openFullscreen}</span>
@@ -190,16 +181,16 @@ function ProjectShowcaseCard({
           )}
 
           {showScreenshots && activeShot ? (
-            <div className="flex-1 flex flex-col bg-[#F3F5F8]/70 dark:bg-[#0E141F] border-t lg:border-t-0 lg:border-l border-[#E2E7EE] dark:border-[#232D3F]">
+            <div className="flex-1 flex flex-col bg-[#F7F9FA] dark:bg-[#0D1623] border-t lg:border-t-0 lg:border-l border-[#DCE5EA] dark:border-[#22344A]">
               {project.mediaType !== 'hybrid' && (
-                <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[#E2E7EE] dark:border-[#232D3F] bg-white/70 dark:bg-[#121824]/80">
-                  <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#DCE5EA] dark:border-[#22344A] bg-white/80 dark:bg-[#111C2B]/90">
+                  <p className="text-xs font-semibold text-[#0B1D33] dark:text-[#F1F5F9] truncate">
                     {activeShot.module[lang]}
                   </p>
                   <button
                     type="button"
                     onClick={handleOpenFullscreen}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] bg-white dark:bg-[#0B0F17] border border-[#E2E7EE] dark:border-[#232D3F] hover:border-[#2563EB] dark:hover:border-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-[#0B1D33] dark:text-[#F1F5F9] bg-white dark:bg-[#0B131E] border border-[#DCE5EA] dark:border-[#22344A] hover:border-[#0E7C86] dark:hover:border-[#2CC2CE] rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span>{t.projects.openFullscreen}</span>
@@ -211,7 +202,7 @@ function ProjectShowcaseCard({
                 type="button"
                 onClick={handleOpenFullscreen}
                 aria-label={`${t.projects.openFullscreen}: ${activeShot.module[lang]}`}
-                className="group relative flex-1 min-h-[260px] sm:min-h-[320px] w-full overflow-hidden bg-[#E9EDF3] dark:bg-[#0B0F17] text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#2563EB]"
+                className="group relative flex-1 min-h-[220px] sm:min-h-[280px] w-full overflow-hidden bg-[#E8EEF2] dark:bg-[#0B131E] text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E7C86]"
               >
                 <ResilientImage
                   src={activeShot.src}
@@ -221,8 +212,8 @@ function ProjectShowcaseCard({
                 />
               </button>
 
-              <div className="px-5 py-4 border-t border-[#E2E7EE] dark:border-[#232D3F] bg-white/80 dark:bg-[#121824]/90 space-y-3">
-                <p className="text-xs sm:text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+              <div className="px-4 sm:px-5 py-4 border-t border-[#DCE5EA] dark:border-[#22344A] bg-white/90 dark:bg-[#111C2B] space-y-3">
+                <p className="text-xs sm:text-sm leading-relaxed text-[#526A80] dark:text-[#8FA3B8]">
                   {activeShot.caption[lang]}
                 </p>
 
@@ -235,8 +226,8 @@ function ProjectShowcaseCard({
                         onClick={() => setActiveShotIndex(idx)}
                         className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap ${
                           activeShotIndex === idx
-                            ? 'bg-[#2563EB] dark:bg-[#3B82F6] text-white'
-                            : 'bg-[#F3F5F8] dark:bg-[#182030] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                            ? 'bg-[#0E7C86] text-white'
+                            : 'bg-[#EEF3F6] dark:bg-[#162436] text-[#334E68] dark:text-[#C5D3E2] hover:text-[#0B1D33] dark:hover:text-white'
                         }`}
                       >
                         <span className="font-mono text-[11px] opacity-80 mr-1.5 tabular-nums">
@@ -278,27 +269,26 @@ export function ProjectsSection({ lang, onOpenLightbox }: ProjectsSectionProps) 
   return (
     <section
       id="projetos"
-      className="py-20 lg:py-24 border-b border-[#E2E7EE] dark:border-[#232D3F] bg-[#FAFAFB] dark:bg-[#0B0F17]"
+      className="py-16 lg:py-20 border-b border-[#DCE5EA] dark:border-[#22344A] bg-[#F7F9FA] dark:bg-[#0B131E]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="space-y-3 max-w-2xl">
-            <p className="font-mono text-xs font-medium text-[#2563EB] dark:text-[#60A5FA]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="space-y-2 max-w-2xl">
+            <p className="font-mono text-xs font-semibold text-[#0E7C86] dark:text-[#2CC2CE]">
               {t.projects.eyebrow}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1D33] dark:text-[#F1F5F9]">
               {t.projects.title}
             </h2>
-            <p className="text-base leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#526A80] dark:text-[#8FA3B8]">
               {t.projects.subtitle}
             </p>
           </div>
 
-          {/* Interactive Filter Bar */}
           <div
             role="tablist"
             aria-label={t.projects.eyebrow}
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F3F5F8] dark:bg-[#182030] border border-[#E2E7EE] dark:border-[#232D3F] self-start lg:self-end"
+            className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#EEF3F6] dark:bg-[#162436] border border-[#DCE5EA] dark:border-[#22344A] self-start md:self-end"
           >
             {CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -311,8 +301,8 @@ export function ProjectsSection({ lang, onOpenLightbox }: ProjectsSectionProps) 
                   onClick={() => setSelectedCategory(category)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-white dark:bg-[#0B0F17] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
-                      : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                      ? 'bg-white dark:bg-[#0B131E] text-[#0B1D33] dark:text-[#F1F5F9] shadow-xs'
+                      : 'text-[#334E68] dark:text-[#8FA3B8] hover:text-[#0B1D33] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
                   {t.projects.filters[category]}
@@ -322,7 +312,7 @@ export function ProjectsSection({ lang, onOpenLightbox }: ProjectsSectionProps) 
           </div>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-7">
           {filteredProjects.map((project) => (
             <ProjectShowcaseCard
               key={project.id}
