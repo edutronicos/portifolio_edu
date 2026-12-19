@@ -4,8 +4,6 @@ export const PROFILE_LINKS = {
   displayName: 'Eduardo Guimarães',
   fullName: 'Douglas Eduardo Guimarães Pereira',
   email: 'deixeseurecado@gmail.com',
-  phoneDisplay: '+55 41 98879-6712',
-  whatsappNumber: '5541988796712',
   linkedin: 'https://www.linkedin.com/in/edutronicos/',
   github: 'https://github.com/edutronicos',
   cvPdf: '/Curriculo-Eduardo-Guimaraes.pdf',
@@ -110,7 +108,6 @@ export const UI_COPY: Record<
       directChannels: string;
       copyEmail: string;
       copiedEmail: string;
-      whatsappDirect: string;
       downloadCv: string;
       githubNote: string;
       formTitle: string;
@@ -124,7 +121,6 @@ export const UI_COPY: Record<
       messageLabel: string;
       messagePlaceholder: string;
       sendEmail: string;
-      sendWhatsapp: string;
       validationName: string;
       validationEmail: string;
       validationMessage: string;
@@ -252,16 +248,15 @@ export const UI_COPY: Record<
       eyebrow: 'Contato',
       title: 'Canais diretos',
       subtitle:
-        'Entre em contato por e-mail, WhatsApp, LinkedIn ou pelo formulário abaixo para conversarmos sobre desenvolvimento Full Stack PHP, backend, análise ou implantação de sistemas.',
+        'Entre em contato por e-mail, LinkedIn ou pelo formulário abaixo para conversarmos sobre desenvolvimento Full Stack PHP, backend, análise ou implantação de sistemas.',
       directChannels: 'Informações de contato',
       copyEmail: 'Copiar e-mail',
       copiedEmail: 'Copiado',
-      whatsappDirect: 'Abrir WhatsApp',
       downloadCv: 'Baixar currículo em PDF',
       githubNote: 'Perfil GitHub (em atualização)',
       formTitle: 'Enviar mensagem',
       formSubtitle:
-        'Preencha os campos e escolha abrir a mensagem pronta no seu e-mail ou no WhatsApp.',
+        'Preencha os campos para abrir a mensagem pronta no seu aplicativo de e-mail.',
       nameLabel: 'Nome',
       namePlaceholder: 'Seu nome',
       emailLabel: 'E-mail',
@@ -277,7 +272,6 @@ export const UI_COPY: Record<
       messageLabel: 'Mensagem',
       messagePlaceholder: 'Escreva brevemente como posso ajudar...',
       sendEmail: 'Enviar por e-mail',
-      sendWhatsapp: 'Enviar no WhatsApp',
       validationName: 'Informe seu nome.',
       validationEmail: 'Informe um e-mail válido.',
       validationMessage: 'Escreva uma mensagem com pelo menos 10 caracteres.',
@@ -406,16 +400,15 @@ export const UI_COPY: Record<
       eyebrow: 'Contact',
       title: 'Direct channels',
       subtitle:
-        'Reach out by email, WhatsApp, LinkedIn, or the form below to discuss Full Stack PHP development, backend engineering, systems analysis, or system implementations.',
+        'Reach out by email, LinkedIn, or the form below to discuss Full Stack PHP development, backend engineering, systems analysis, or system implementations.',
       directChannels: 'Contact details',
       copyEmail: 'Copy email',
       copiedEmail: 'Copied',
-      whatsappDirect: 'Open WhatsApp',
       downloadCv: 'Download resume PDF',
       githubNote: 'GitHub profile (being updated)',
       formTitle: 'Send a message',
       formSubtitle:
-        'Complete the fields below and choose to open your message ready to send via email or WhatsApp.',
+        'Complete the fields below to open your message ready to send via your email app.',
       nameLabel: 'Name',
       namePlaceholder: 'Your name',
       emailLabel: 'Email',
@@ -431,7 +424,6 @@ export const UI_COPY: Record<
       messageLabel: 'Message',
       messagePlaceholder: 'Briefly describe how I can help...',
       sendEmail: 'Send via email',
-      sendWhatsapp: 'Send via WhatsApp',
       validationName: 'Please enter your name.',
       validationEmail: 'Please enter a valid email address.',
       validationMessage: 'Please enter a message of at least 10 characters.',

@@ -5,8 +5,6 @@ import {
   Copy,
   FileDown,
   Mail,
-  MessageCircle,
-  Send,
 } from 'lucide-react';
 import { PROFILE_LINKS, UI_COPY } from '../data/translations';
 import type { Lang } from '../types/portfolio';
@@ -31,7 +29,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedFormatted, setCopiedFormatted] = useState(false);
   const [dispatchedInfo, setDispatchedInfo] = useState<{
-    channel: 'email' | 'whatsapp';
     href: string;
     formattedText: string;
   } | null>(null);
@@ -73,36 +70,23 @@ export function ContactSection({ lang }: ContactSectionProps) {
       subject
     )}&body=${encodeURIComponent(body)}`;
 
-    const whatsappHref = `https://wa.me/${PROFILE_LINKS.whatsappNumber}?text=${encodeURIComponent(
-      body
-    )}`;
-
-    return { body, mailtoHref, whatsappHref };
+    return { body, mailtoHref };
   };
 
-  const triggerLink = (href: string, openInNewTab: boolean) => {
+  const triggerLink = (href: string) => {
     const anchor = document.createElement('a');
     anchor.href = href;
-    if (openInNewTab) {
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-    }
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
   };
 
-  const handleDispatch = (channel: 'email' | 'whatsapp') => {
-    if (!validate()) return;
-    const { body, mailtoHref, whatsappHref } = buildMessagePayload();
-    const href = channel === 'email' ? mailtoHref : whatsappHref;
-    setDispatchedInfo({ channel, href, formattedText: body });
-    triggerLink(href, channel === 'whatsapp');
-  };
-
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    handleDispatch('email');
+    if (!validate()) return;
+    const { body, mailtoHref } = buildMessagePayload();
+    setDispatchedInfo({ href: mailtoHref, formattedText: body });
+    triggerLink(mailtoHref);
   };
 
   const handleCopyEmail = async () => {
@@ -134,12 +118,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
     setErrors({});
     setDispatchedInfo(null);
   };
-
-  const directWhatsappHref = `https://wa.me/${PROFILE_LINKS.whatsappNumber}?text=${encodeURIComponent(
-    lang === 'pt'
-      ? 'Olá Eduardo! Vi seu portfólio e gostaria de conversar.'
-      : 'Hi Eduardo! I saw your portfolio and would like to connect.'
-  )}`;
 
   return (
     <section
@@ -195,26 +173,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       </>
                     )}
                   </button>
-                </div>
-              </div>
-
-              <div className="py-3.5 space-y-1.5">
-                <p className="text-xs font-medium text-[#526A80] dark:text-[#8FA3B8]">
-                  WhatsApp
-                </p>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-medium text-[#0B1D33] dark:text-[#F1F5F9] tabular-nums">
-                    {PROFILE_LINKS.phoneDisplay}
-                  </span>
-                  <a
-                    href={directWhatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E7C86] dark:text-[#2CC2CE] hover:underline whitespace-nowrap"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>{t.contact.whatsappDirect}</span>
-                  </a>
                 </div>
               </div>
 
@@ -395,15 +353,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <Mail className="w-4 h-4 shrink-0" />
                   <span>{t.contact.sendEmail}</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDispatch('whatsapp')}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#0B1D33] dark:text-[#F1F5F9] bg-[#EEF3F6] dark:bg-[#162436] border border-[#DCE5EA] dark:border-[#22344A] hover:border-[#0E7C86] dark:hover:border-[#2CC2CE] rounded-lg transition-colors whitespace-nowrap"
-                >
-                  <Send className="w-4 h-4 shrink-0 text-[#0E7C86] dark:text-[#2CC2CE]" />
-                  <span>{t.contact.sendWhatsapp}</span>
-                </button>
               </div>
             </form>
 
@@ -422,21 +371,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={dispatchedInfo.href}
-                    target={
-                      dispatchedInfo.channel === 'whatsapp' ? '_blank' : undefined
-                    }
-                    rel={
-                      dispatchedInfo.channel === 'whatsapp'
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E7C86] dark:text-[#2CC2CE] hover:underline"
                   >
-                    <span>
-                      {dispatchedInfo.channel === 'email'
-                        ? t.contact.sendEmail
-                        : t.contact.sendWhatsapp}
-                    </span>
+                    <span>{t.contact.sendEmail}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
 
